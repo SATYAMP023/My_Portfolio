@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Satyam Prasad — CS Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:       #0b0f1a;
+    --surface:  #111827;
+    --border:   #1f2d45;
+    --accent:   #38bdf8;
+    --accent2:  #818cf8;
+    --green:    #34d399;
+    --text:     #e2e8f0;
+    --muted:    #64748b;
+    --mono:     'JetBrains Mono', monospace;
+    --sans:     'Inter', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── GRID OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(56,189,248,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(11,15,26,.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-logo span { color: var(--muted); }
+  nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  nav a {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: color .2s;
+  }
+  nav a:hover { color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 2.5rem 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .terminal-prompt {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--green);
+    letter-spacing: 0.06em;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .terminal-prompt::before {
+    content: '▶';
+    color: var(--accent);
+    font-size: 0.6rem;
+  }
+
+  .hero-name {
+    font-family: var(--mono);
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .hero-name .accent { color: var(--accent); }
+
+  .hero-role {
+    font-family: var(--mono);
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--accent2);
+    margin-top: 0.75rem;
+    font-weight: 300;
+  }
+
+  .hero-bio {
+    max-width: 560px;
+    color: var(--muted);
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    padding: 0.55rem 1.2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all .2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0b0f1a;
+    border: 1px solid var(--accent);
+    font-weight: 600;
+  }
+  .btn-primary:hover { background: transparent; color: var(--accent); }
+  .btn-outline {
+    background: transparent;
+    color: var(--accent2);
+    border: 1px solid var(--accent2);
+  }
+  .btn-outline:hover { background: var(--accent2); color: #0b0f1a; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-family: var(--mono);
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-weight: 700;
+    color: #fff;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── CONTENT WRAPPER ── */
+  .content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 5rem 2.5rem;
+  }
+
+  /* ── ABOUT / SKILLS ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: 0.9rem; }
+
+  .gate-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, rgba(52,211,153,.1), rgba(56,189,248,.1));
+    border: 1px solid rgba(52,211,153,.3);
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--green);
+    margin-top: 1rem;
+  }
+
+  .skills-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+  }
+  .skill-group-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px;
+    background: rgba(56,189,248,.08);
+    color: var(--accent);
+    border: 1px solid rgba(56,189,248,.15);
+  }
+  .tag.green { background: rgba(52,211,153,.08); color: var(--green); border-color: rgba(52,211,153,.15); }
+  .tag.purple { background: rgba(129,140,248,.08); color: var(--accent2); border-color: rgba(129,140,248,.15); }
+
+  /* ── EXPERIENCE ── */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 0 2rem;
+    position: relative;
+    padding-bottom: 2.5rem;
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 149px;
+    top: 6px;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .timeline-item:last-child::before { display: none; }
+  .timeline-dot {
+    position: absolute;
+    left: 144px;
+    top: 4px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .timeline-date {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    padding-top: 2px;
+    text-align: right;
+    line-height: 1.4;
+  }
+  .timeline-body { padding-left: 1rem; }
+  .timeline-title {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+  }
+  .timeline-org {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .timeline-body ul { padding-left: 1.1rem; }
+  .timeline-body li { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.25rem; }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.4rem;
+    transition: border-color .2s, transform .2s;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    text-decoration: none;
+    color: inherit;
+  }
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+  .project-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .project-icon {
+    font-size: 1.3rem;
+    line-height: 1;
+  }
+  .project-links { display: flex; gap: 0.4rem; }
+  .project-link {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.45rem;
+    border-radius: 3px;
+    transition: color .15s, border-color .15s;
+  }
+  .project-link:hover { color: var(--accent); border-color: var(--accent); }
+  .project-name {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+  }
+  .project-year {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+  .project-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: auto;
+  }
+  .stack-tag {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    padding: 0.15rem 0.4rem;
+    background: rgba(129,140,248,.08);
+    color: var(--accent2);
+    border-radius: 2px;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.4rem;
+  }
+  .edu-degree {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.3rem;
+  }
+  .edu-school { font-size: 0.8rem; color: var(--accent); margin-bottom: 0.2rem; }
+  .edu-meta { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
+  .edu-score {
+    font-family: var(--mono);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-top: 0.8rem;
+  }
+
+  /* ── CERTS ── */
+  .certs-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.8rem;
+  }
+  .cert-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+  }
+  .cert-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .cert-name {
+    font-size: 0.82rem;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .cert-issuer {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  .contact-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 5rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .contact-headline {
+    font-family: var(--mono);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .contact-headline .accent { color: var(--accent); }
+  .contact-sub { font-size: 0.88rem; color: var(--muted); }
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: all .2s;
+  }
+  .contact-link:hover { color: var(--accent); border-color: var(--accent); background: rgba(56,189,248,.04); }
+  .contact-link-icon { font-size: 1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 2.5rem;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+  footer span { color: var(--accent); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .55s ease, transform .55s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 700px) {
+    .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .timeline-item { grid-template-columns: 1fr; }
+    .timeline-item::before, .timeline-dot { display: none; }
+    .timeline-date { text-align: left; }
+    .timeline-body { padding-left: 0; }
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>~/</span>satyam-prasad</div>
+  <ul>
+    <li><a href="#about">about</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#education">education</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="terminal-prompt">satyam@portfolio:~ $ whoami</div>
+  <h1 class="hero-name">Satyam<br><span class="accent">Prasad</span></h1>
+  <div class="hero-role">// CS Engineer &amp; AI/ML Developer</div>
+  <p class="hero-bio">
+    Building intelligent systems — from fine-tuned transformers for legal NLP to real-time sign language detectors.
+    Currently finishing B.Tech at Central University of Rajasthan, CGPA 8.53.
+  </p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">8.53</span><span class="stat-label">CGPA</span></div>
+    <div class="stat"><span class="stat-num">6+</span><span class="stat-label">Projects</span></div>
+    <div class="stat"><span class="stat-num">GATE</span><span class="stat-label">2025 Qualified</span></div>
+    <div class="stat"><span class="stat-num">2026</span><span class="stat-label">Graduating</span></div>
+  </div>
+  <div class="hero-links">
+    <a href="mailto:satyamofficialcuraj@gmail.com" class="btn btn-primary">✉ Get in Touch</a>
+    <a href="https://github.com/SATYAMP023" target="_blank" class="btn btn-outline">⌥ GitHub</a>
+    <a href="https://linkedin.com/in/satyam-prasad" target="_blank" class="btn btn-outline">↗ LinkedIn</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="content">
+    <div class="section-header">
+      <span class="section-tag">01</span>
+      <h2 class="section-title">About</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid fade-in">
+      <div class="about-text">
+        <p>I'm a Computer Science student with a deep interest in machine learning, natural language processing, and full-stack development. My work spans fine-tuning transformer models on domain-specific corpora to building production-ready web applications.</p>
+        <p>I like working at the intersection of systems and intelligence — where thoughtful engineering meets practical AI.</p>
+        <p>Outside of code, I enjoy exploring new research in deep learning and contributing to projects that solve real-world problems.</p>
+        <div class="gate-badge">✓ GATE 2025 Qualified — CS &amp; Information Technology</div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <div class="skill-group-label">Languages</div>
+          <div class="skill-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Java</span>
+            <span class="tag">C</span>
+            <span class="tag">PHP</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Web Development</div>
+          <div class="skill-tags">
+            <span class="tag green">HTML/CSS</span>
+            <span class="tag green">JavaScript</span>
+            <span class="tag green">Django</span>
+            <span class="tag green">Bootstrap</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">AI / ML</div>
+          <div class="skill-tags">
+            <span class="tag purple">TensorFlow</span>
+            <span class="tag purple">NLP</span>
+            <span class="tag purple">Deep Learning</span>
+            <span class="tag purple">CNN</span>
+            <span class="tag purple">Transformers</span>
+            <span class="tag purple">HuggingFace</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Databases &amp; Tools</div>
+          <div class="skill-tags">
+            <span class="tag">MySQL</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">OpenCV</span>
+            <span class="tag">Mediapipe</span>
+            <span class="tag">Streamlit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background: rgba(17,24,39,.5);">
+  <div class="content">
+    <div class="section-header">
+      <span class="section-tag">02</span>
+      <h2 class="section-title">Experience</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="timeline fade-in">
+      <div class="timeline-item">
+        <div class="timeline-date">Jun – Jul<br>2025</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-body">
+          <div class="timeline-title">Summer Intern — Binary Image Classification</div>
+          <div class="timeline-org">National Institute of Technology Patna</div>
+          <ul>
+            <li>Implemented CNN for vegetation vs. non-vegetation binary image classification under Dr. Rajarshi Bhattacharya.</li>
+            <li>Performed data preprocessing, augmentation, and model evaluation using TensorFlow/Keras.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2024<br>2 months</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-body">
+          <div class="timeline-title">Web Developer Intern</div>
+          <div class="timeline-org">Parachune Food · Remote</div>
+          <ul>
+            <li>Contributed to full-stack development and improved website performance and UI responsiveness.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2024</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-body">
+          <div class="timeline-title">Trainee / Workshop Participant</div>
+          <div class="timeline-org">Various</div>
+          <ul>
+            <li>Completed networking, packet sharing, and protocols training using Cisco Packet Tracer.</li>
+            <li>Participated in a one-day IoT workshop.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="content">
+    <div class="section-header">
+      <span class="section-tag">03</span>
+      <h2 class="section-title">Projects</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid fade-in">
+
+      <div class="project-card">
+        <div class="project-card-top">
+          <span class="project-icon">⚖️</span>
+          <div class="project-links">
+            <a href="https://github.com/SATYAMP023" target="_blank" class="project-link">GitHub</a>
+            <a href="#" class="project-link">Demo</a>
+          </div>
+        </div>
+        <div>
+          <div class="project-name">LexBrief</div>
+          <div class="project-year">2025</div>
+        </div>
+        <p class="project-desc">Fine-tuned a Longformer LED model on 2,000 Indian Legal Corpus judgments for abstractive summarization of long documents. Deployed as a Streamlit app with PDF upload and Google Sheets history.</p>
+        <div class="project-stack">
+          <span class="stack-tag">Longformer</span>
+          <span class="stack-tag">HuggingFace</span>
+          <span class="stack-tag">Streamlit</span>
+          <span class="stack-tag">Google Colab</span>
+          <span class="stack-tag">NLP</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-top">
+          <span class="project-icon">🤖</span>
+          <div class="project-links">
+            <a href="https://github.com/SATYAMP023" target="_blank" class="project-link">GitHub</a>
+          </div>
+        </div>
+        <div>
+          <div class="project-name">AI Personal Assistant</div>
+          <div class="project-year">2025</div>
+        </div>
+        <p class="project-desc">Intelligent voice-controlled assistant using Python deep learning. Handles speech recognition, TTS, NLP, and system-level automation like opening apps and web browsing.</p>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">TensorFlow</span>
+          <span class="stack-tag">SpeechRecognition</span>
+          <span class="stack-tag">gTTS</span>
+          <span class="stack-tag">PyAudio</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-top">
+          <span class="project-icon">🤟</span>
+          <div class="project-links">
+            <a href="https://github.com/SATYAMP023" target="_blank" class="project-link">GitHub</a>
+          </div>
+        </div>
+        <div>
+          <div class="project-name">SignLangDetector</div>
+          <div class="project-year">2025</div>
+        </div>
+        <p class="project-desc">Real-time ASL hand sign recognition (A–Z, 0–9) using webcam, OpenCV, and Mediapipe. Trained on Google Teachable Machine and TensorFlow/Keras for robust performance across varied conditions.</p>
+        <div class="project-stack">
+          <span class="stack-tag">OpenCV</span>
+          <span class="stack-tag">Mediapipe</span>
+          <span class="stack-tag">TensorFlow</span>
+          <span class="stack-tag">CVZone</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-top">
+          <span class="project-icon">🧑‍💻</span>
+          <div class="project-links">
+            <a href="https://github.com/SATYAMP023" target="_blank" class="project-link">GitHub</a>
+          </div>
+        </div>
+        <div>
+          <div class="project-name">Project Colab</div>
+          <div class="project-year">2025</div>
+        </div>
+        <p class="project-desc">Team collaboration and project management web app in PHP deployed on Vercel. Features group management, real-time shared activity, and user authentication.</p>
+        <div class="project-stack">
+          <span class="stack-tag">PHP</span>
+          <span class="stack-tag">MySQL</span>
+          <span class="stack-tag">Vercel</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-top">
+          <span class="project-icon">💬</span>
+          <div class="project-links">
+            <a href="https://github.com/SATYAMP023" target="_blank" class="project-link">GitHub</a>
+          </div>
+        </div>
+        <div>
+          <div class="project-name">Tech Discussion Forum</div>
+          <div class="project-year">2025</div>
+        </div>
+        <p class="project-desc">Technology discussion platform using PHP and MySQL with threaded conversations, category search/filter, and content moderation.</p>
+        <div class="project-stack">
+          <span class="stack-tag">PHP</span>
+          <span class="stack-tag">Hack</span>
+          <span class="stack-tag">MySQL</span>
+          <span class="stack-tag">CSS</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-card-top">
+          <span class="project-icon">📇</span>
+          <div class="project-links">
+            <a href="https://github.com/SATYAMP023" target="_blank" class="project-link">GitHub</a>
+          </div>
+        </div>
+        <div>
+          <div class="project-name">Contact Management System</div>
+          <div class="project-year">2024</div>
+        </div>
+        <p class="project-desc">Desktop GUI application in Java Swing with user auth, CRUD operations, search/filter, and JSON file storage for persistent data management.</p>
+        <div class="project-stack">
+          <span class="stack-tag">Java</span>
+          <span class="stack-tag">Java Swing</span>
+          <span class="stack-tag">JSON</span>
+          <span class="stack-tag">NetBeans</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background: rgba(17,24,39,.5);">
+  <div class="content">
+    <div class="section-header">
+      <span class="section-tag">04</span>
+      <h2 class="section-title">Education</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-grid fade-in">
+      <div class="edu-card">
+        <div class="edu-degree">B.Tech — Computer Science &amp; Engineering</div>
+        <div class="edu-school">Central University of Rajasthan, Ajmer</div>
+        <div class="edu-meta">2022 – 2026</div>
+        <div class="edu-score">CGPA 8.53</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Class XII — CBSE</div>
+        <div class="edu-school">B.D. Public School, Patna</div>
+        <div class="edu-meta">2021</div>
+        <div class="edu-score">90.2%</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Class X — CBSE</div>
+        <div class="edu-school">B.D. Public School, Patna</div>
+        <div class="edu-meta">2019</div>
+        <div class="edu-score">93.6%</div>
+      </div>
+    </div>
+
+    <!-- Certs -->
+    <div style="margin-top: 3.5rem;">
+      <div class="section-header" style="margin-bottom: 1.5rem;">
+        <span class="section-tag" style="font-size:0.65rem;">certs</span>
+        <h3 style="font-family:var(--mono);font-size:1rem;color:#fff;font-weight:600;">Certifications</h3>
+        <div class="section-line"></div>
+      </div>
+      <div class="certs-list fade-in">
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          <div><div class="cert-name">Python Course with Django Framework</div><div class="cert-issuer">SkillVertex · 2024</div></div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          <div><div class="cert-name">Networking Basics &amp; Intro to Cybersecurity Badge</div><div class="cert-issuer">Cisco Networking Academy · 2023</div></div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          <div><div class="cert-name">Fundamental Python, AI and Data Skills</div><div class="cert-issuer">YBI Foundation · 2023</div></div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          <div><div class="cert-name">GATE 2025 Qualified — CS &amp; IT</div><div class="cert-issuer">IIT Roorkee</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="fade-in">
+      <div class="contact-headline">Let's <span class="accent">build</span><br>something together.</div>
+      <p class="contact-sub">Open to internships, research collaborations, and full-time opportunities starting 2026.</p>
+    </div>
+    <div class="contact-links fade-in">
+      <a href="tel:+918076184364" class="contact-link">
+        <span class="contact-link-icon">📞</span>
+        +91 8076184364
+      </a>
+      <a href="mailto:satyamofficialcuraj@gmail.com" class="contact-link">
+        <span class="contact-link-icon">✉</span>
+        satyamofficialcuraj@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/satyam-prasad" target="_blank" class="contact-link">
+        <span class="contact-link-icon">💼</span>
+        linkedin.com/in/satyam-prasad
+      </a>
+      <a href="https://github.com/SATYAMP023" target="_blank" class="contact-link">
+        <span class="contact-link-icon">⌥</span>
+        github.com/SATYAMP023
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Satyam Prasad</span> · built with code &amp; curiosity · 2025
+</footer>
+
+<script>
+  // Scroll fade-in
+  const els = document.querySelectorAll('.fade-in');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
